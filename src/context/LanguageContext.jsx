@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, createElement, useContext, useEffect, useMemo, useState } from "react";
 
 const translations = {
   ru: {
@@ -24,7 +24,12 @@ const translations = {
     customer:"Покупателям", about:"О SportHub", support:"Поддержка",
     allRights:"Все права защищены.", result:"Найдено товаров", emptySearch:"По вашему запросу ничего не найдено.",
     filters:"Фильтры", sort:"Сортировка", newest:"Сначала новые", priceLow:"Сначала дешевле", priceHigh:"Сначала дороже",
-    all:"Все", clear:"Сбросить"
+    all:"Все", clear:"Сбросить",
+    statStores:"Магазинов", statProducts:"Товаров", left:"Осталось", contactsSoon:"Контакты скоро появятся",
+    heroFloatTitle:"ТВОЁ ПРЕИМУЩЕСТВО", heroFloatText:"Экипируйся. Выходи. Двигайся дальше.",
+    kExplore:"01 / НАПРАВЛЕНИЯ", kBrands:"ОТОБРАННЫЕ БРЕНДЫ", kPicks:"02 / ВЫБОР СООБЩЕСТВА",
+    kPlatform:"ОДНА ПЛАТФОРМА. МНОГО МАГАЗИНОВ.", kMoving:"03 / ДВИГАЙСЯ",
+    trainDifferent:"ТРЕНИРУЙСЯ ПО-НОВОМУ.", territory1:"СПОРТ — ТВОЯ", territory2:"ТЕРРИТОРИЯ.", exploreMore:"СМОТРЕТЬ ВСЁ"
   },
   kg: {
     marketplace:"СПОРТТУК МАРКЕТПЛЕЙС", announcement:"Спорт үчүн керектүүнүн баары бир жерде",
@@ -49,7 +54,12 @@ const translations = {
     customer:"Кардарларга", about:"SportHub жөнүндө", support:"Колдоо",
     allRights:"Бардык укуктар корголгон.", result:"Товар табылды", emptySearch:"Сурамыңыз боюнча товар табылган жок.",
     filters:"Чыпкалар", sort:"Иреттөө", newest:"Жаңылары биринчи", priceLow:"Арзаны биринчи", priceHigh:"Кымбаты биринчи",
-    all:"Баары", clear:"Тазалоо"
+    all:"Баары", clear:"Тазалоо",
+    statStores:"Дүкөн", statProducts:"Товар", left:"Калды", contactsSoon:"Байланыштар жакында",
+    heroFloatTitle:"СЕНИН АРТЫКЧЫЛЫГЫҢ", heroFloatText:"Жабдын. Чык. Алга жыл.",
+    kExplore:"01 / БАГЫТТАР", kBrands:"ТАНДАЛГАН БРЕНДДЕР", kPicks:"02 / ТАНДОО",
+    kPlatform:"БИР ПЛАТФОРМА. КӨП ДҮКӨН.", kMoving:"03 / КЫЙМЫЛДА",
+    trainDifferent:"МАШЫК ЖАҢЫЧА.", territory1:"СПОРТ —", territory2:"СЕНИН МЕЙКИНДИГИҢ.", exploreMore:"БАРДЫГЫН КӨРҮҮ"
   },
   en: {
     marketplace:"SPORTS MARKETPLACE", announcement:"Everything for sport, all in one place",
@@ -74,7 +84,12 @@ const translations = {
     customer:"For customers", about:"About SportHub", support:"Support",
     allRights:"All rights reserved.", result:"Products found", emptySearch:"No products match your search.",
     filters:"Filters", sort:"Sort by", newest:"Newest first", priceLow:"Price: low to high", priceHigh:"Price: high to low",
-    all:"All", clear:"Clear"
+    all:"All", clear:"Clear",
+    statStores:"Stores", statProducts:"Products", left:"Only", contactsSoon:"Contacts coming soon",
+    heroFloatTitle:"FIND YOUR EDGE", heroFloatText:"Gear up. Get out. Go further.",
+    kExplore:"01 / EXPLORE", kBrands:"SELECTED LABELS", kPicks:"02 / COMMUNITY PICKS",
+    kPlatform:"ONE PLATFORM. MANY STORES.", kMoving:"03 / KEEP MOVING",
+    trainDifferent:"TRAIN DIFFERENT.", territory1:"SPORT IS", territory2:"YOUR TERRITORY.", exploreMore:"EXPLORE MORE"
   }
 };
 
@@ -92,7 +107,7 @@ export function LanguageProvider({ children }) {
     language, setLanguage,
     t: (key) => translations[language][key] ?? translations.ru[key] ?? key
   }), [language]);
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return createElement(LanguageContext.Provider, { value }, children);
 }
 export function useLanguage() {
   const value = useContext(LanguageContext);
